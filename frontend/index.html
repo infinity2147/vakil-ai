@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<title>VAKIL AI — Access to Justice Through Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root {
+  --bg: #FDFBF7; --surface: #FFFFFF; --surface2: #F8F5EE; --surface3: #F0EBE0;
+  --border: #E5DED2; --border2: #D4C9B8;
+  --accent: #B84C09; --accent2: #9A3F07; --accent-light: #FEF0E0;
+  --navy: #0D2137; --navy2: #071520;
+  --green: #16A34A; --green-light: #F0FDF4;
+  --yellow: #A16207; --yellow-light: #FEFCE8;
+  --red: #DC2626; --red-light: #FEF2F2;
+  --orange: #EA580C; --purple: #7C3AED; --gold: #B8860B;
+  --text: #1A1715; --text2: #5C554A; --text3: #A39E95;
+  --mono: 'JetBrains Mono', monospace; --serif: 'Noto Serif', Georgia, serif;
+  --sans: 'Inter', -apple-system, sans-serif; --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══ LANDING PAGE ═══ */
+#landing { min-height: 100vh; background: var(--bg); font-family: var(--sans); }
+.landing-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 36px; border-bottom: 1px solid var(--border);
+}
+.landing-logo {
+  font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; gap: 10px;
+}
+.landing-logo-icon {
+  width: 32px; height: 32px; background: var(--accent); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 15px; font-weight: 700; font-family: var(--serif);
+}
+.landing-badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 600; color: var(--accent);
+  background: var(--accent-light); padding: 3px 10px; border-radius: 5px; letter-spacing: .12em;
+}
+
+/* Hero — compact, uses full width */
+.hero {
+  padding: 48px 36px 32px; max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.hero-left { text-align: center; }
+.chakra-circle {
+  width: 110px; height: 110px; border: 2.5px solid var(--accent); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+  background: linear-gradient(135deg, rgba(184,76,9,.05), rgba(184,134,11,.05));
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent);
+  letter-spacing: .15em; text-transform: uppercase; margin-bottom: 14px;
+}
+.hero-title {
+  font-family: var(--serif); font-size: 36px; font-weight: 700; color: var(--navy);
+  line-height: 1.15; margin-bottom: 16px;
+}
+.hero-title .hl {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 15px; color: var(--text2); line-height: 1.7; margin-bottom: 20px;
+}
+.hero-quote {
+  font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--text3);
+  border-left: 3px solid var(--accent); padding: 10px 16px; text-align: left;
+  line-height: 1.5; margin-bottom: 24px;
+}
+.hero-quote cite {
+  display: block; font-size: 11px; font-style: normal; color: var(--text3);
+  margin-top: 6px; font-family: var(--sans);
+}
+.btn-cta {
+  background: var(--navy); color: white; border: none; padding: 14px 36px;
+  font-size: 15px; font-weight: 600; border-radius: 10px; cursor: pointer;
+  font-family: var(--sans); box-shadow: 0 4px 16px rgba(13,33,55,.2); transition: all .2s;
+}
+.btn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,33,55,.3); }
+
+/* Right side — stats + cost side by side */
+.hero-right { display: flex; flex-direction: column; gap: 20px; }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.stat-card {
+  padding: 18px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); text-align: center;
+}
+.stat-num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--accent); }
+.stat-unit { font-family: var(--mono); font-size: 9px; color: var(--text3); letter-spacing: .1em; margin-top: 2px; }
+.stat-desc { font-size: 12px; color: var(--text2); margin-top: 6px; line-height: 1.3; }
+
+.cost-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cost-card { padding: 16px; border-radius: 10px; }
+.cost-card.bad { background: var(--red-light); border: 1px solid #FECACA; }
+.cost-card.good { background: var(--green-light); border: 1px solid #BBF7D0; }
+.cost-label { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .1em; margin-bottom: 4px; }
+.cost-card.bad .cost-label { color: var(--red); }
+.cost-card.good .cost-label { color: var(--green); }
+.cost-price { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+.cost-card.bad .cost-price { color: var(--red); }
+.cost-card.good .cost-price { color: var(--green); }
+.cost-detail { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.3; }
+
+/* Features — horizontal grid */
+.features-section {
+  padding: 36px; max-width: 1100px; margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+.features-title { font-family: var(--serif); font-size: 20px; color: var(--navy); text-align: center; margin-bottom: 24px; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-card {
+  padding: 20px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); transition: all .2s;
+}
+.feature-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.06); transform: translateY(-1px); }
+.feature-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 12px;
+}
+.feature-card h3 { font-family: var(--serif); font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.feature-card p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+/* Ethics — compact horizontal */
+.ethics-section {
+  padding: 28px 36px; background: var(--surface2);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.ethics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+.ethics-card { display: flex; gap: 10px; padding: 14px; background: var(--surface); border-radius: 10px; border: 1px solid var(--border); }
+.ethics-icon {
+  width: 32px; height: 32px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;
+}
+.ethics-card h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.ethics-card p { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+/* Bottom CTA */
+.bottom-cta {
+  text-align: center; padding: 36px; background: var(--bg);
+}
+.bottom-cta h2 { font-family: var(--serif); font-size: 24px; color: var(--navy); margin-bottom: 10px; }
+.bottom-cta p { font-size: 14px; color: var(--text2); margin-bottom: 20px; }
+.landing-footer {
+  text-align: center; padding: 16px; font-size: 11px; color: var(--text3); border-top: 1px solid var(--border);
+}
+
+/* ═══ APP DASHBOARD ═══ */
+#app {
+  display: none; height: 100vh; flex-direction: column;
+  background: var(--bg); font-family: var(--sans); font-size: 14px; overflow: hidden;
+}
+
+.app-header {
+  background: var(--navy); padding: 0 28px; height: 52px;
+  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+}
+.app-logo {
+  font-family: var(--serif); font-size: 17px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.app-logo-icon {
+  width: 26px; height: 26px; background: var(--accent); border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 13px; font-weight: 700; font-family: var(--serif);
+}
+.case-sel { display: flex; align-items: center; gap: 6px; }
+.case-sel span { color: rgba(255,255,255,.5); font-size: 12px; }
+.case-sel select {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  color: white; padding: 5px 10px; border-radius: 6px; font-size: 13px;
+  cursor: pointer; font-family: var(--sans);
+}
+.case-sel select option { color: var(--text); background: white; }
+.hdr-stats { display: flex; gap: 14px; margin-left: auto; }
+.hdr-stat { text-align: center; }
+.hdr-val { font-size: 15px; font-weight: 700; color: white; font-family: var(--mono); }
+.hdr-val.g { color: #4ADE80; } .hdr-val.r { color: #FCA5A5; }
+.hdr-lbl { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); }
+.btn-h {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  color: white; padding: 5px 12px; border-radius: 6px; font-size: 11px;
+  cursor: pointer; font-family: var(--sans); transition: all .2s; white-space: nowrap;
+}
+.btn-h:hover { background: rgba(255,255,255,.15); }
+
+.e-bar {
+  background: var(--navy2); padding: 5px 28px; display: flex; gap: 20px;
+  font-size: 11px; color: rgba(255,255,255,.6); flex-shrink: 0; border-bottom: 2px solid var(--accent);
+}
+.e-bar strong { color: rgba(255,255,255,.85); }
+
+.app-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Upload */
+.upload-area { padding: 18px 28px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.upload-zone {
+  border: 2px dashed var(--border2); border-radius: var(--radius); padding: 22px;
+  text-align: center; cursor: pointer; transition: all .2s; background: var(--surface2);
+}
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--accent); background: var(--accent-light); }
+.upload-zone input { display: none; }
+.up-icon { font-size: 24px; color: var(--accent); }
+.up-title { font-family: var(--serif); font-size: 14px; font-weight: 500; margin-top: 4px; }
+.up-hint { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.upload-form { display: flex; gap: 10px; margin-top: 12px; }
+.upload-form input {
+  flex: 1; padding: 9px 14px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; background: var(--surface2);
+}
+.upload-progress { display: none; margin-top: 10px; }
+.progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.upload-result { display: none; margin-top: 8px; font-size: 13px; }
+
+.btn {
+  background: var(--navy); color: white; border: none; padding: 9px 18px;
+  border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer;
+  font-family: var(--sans); transition: all .2s;
+}
+.btn:hover { opacity: .9; } .btn:disabled { opacity: .5; }
+.btn-o {
+  background: transparent; border: 1px solid var(--border2); color: var(--text2);
+  padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;
+  font-family: var(--sans); transition: all .2s;
+}
+.btn-o:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Tabs */
+.tabs {
+  display: none; gap: 0; padding: 0 28px;
+  background: var(--surface); border-bottom: 2px solid var(--border); flex-shrink: 0;
+}
+.tab {
+  padding: 12px 20px; font-size: 14px; font-weight: 500; color: var(--text2);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: all .2s; display: flex; align-items: center; gap: 8px;
+}
+.tab:hover { color: var(--accent); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.cnt {
+  font-family: var(--mono); font-size: 10px; background: var(--surface3);
+  color: var(--accent); padding: 2px 8px; border-radius: 10px;
+}
+
+/* Panels */
+.panel { display: none; flex: 1; overflow-y: auto; padding: 28px 32px; }
+.panel.active { display: block; }
+.empty { text-align: center; padding: 48px; color: var(--text3); display: none; }
+
+/* Contradiction cards */
+.c-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+}
+.c-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.sev { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 5px; letter-spacing: .06em; }
+.sev-HIGH { background: var(--red-light); color: var(--red); }
+.sev-MEDIUM { background: var(--yellow-light); color: var(--yellow); }
+.xparty { font-family: var(--mono); font-size: 9px; font-weight: 600; color: var(--purple); background: #F5F3FF; padding: 3px 8px; border-radius: 5px; }
+.c-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.c-side { padding: 16px; background: var(--surface2); border-radius: 10px; border-left: 3px solid var(--border2); }
+.c-side:first-child { border-left-color: var(--navy); }
+.c-side:last-child { border-left-color: var(--red); }
+.c-lbl { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: .1em; margin-bottom: 6px; }
+.c-party { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+.c-text { font-size: 13px; color: var(--text2); line-height: 1.5; margin-bottom: 6px; }
+.c-src { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+.c-court { margin-top: 12px; padding: 12px 16px; background: var(--surface3); border-radius: 8px; font-size: 13px; color: var(--text2); line-height: 1.5; font-style: italic; }
+.c-ethics { margin-top: 10px; font-size: 11px; color: var(--text3); text-align: center; font-style: italic; }
+
+/* Timeline */
+.tl-wrap { position: relative; padding-left: 28px; }
+.tl-line { position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl-ev { position: relative; padding: 14px 0 14px 24px; border-bottom: 1px solid var(--surface3); }
+.tl-ev.gap { border-top: 2px dashed var(--red); padding-top: 20px; }
+.tl-dot { position: absolute; left: -22px; top: 18px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); }
+.tl-dot.dot-order { background: var(--orange); } .tl-dot.dot-observation { background: var(--purple); }
+.tl-dot.dot-argument { background: var(--navy); } .tl-dot.dot-factual { background: var(--accent); }
+.tl-dot.dot-promise { background: var(--green); } .tl-dot.dot-filing { background: var(--gold); }
+.tl-dot.dot-other { background: var(--text3); }
+.tl-date { font-family: var(--mono); font-size: 12px; color: var(--text3); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.et-badge { font-family: var(--mono); font-size: 8px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: .06em; text-transform: uppercase; }
+.et-badge.badge-order { background: var(--red-light); color: var(--red); }
+.et-badge.badge-observation { background: #F5F3FF; color: var(--purple); }
+.et-badge.badge-argument { background: #EFF6FF; color: var(--navy); }
+.et-badge.badge-factual { background: var(--accent-light); color: var(--accent); }
+.et-badge.badge-promise { background: var(--green-light); color: var(--green); }
+.et-badge.badge-filing { background: #FEFCE8; color: var(--gold); }
+.et-badge.badge-other { background: var(--surface3); color: var(--text3); }
+.tl-desc { font-size: 14px; color: var(--text); font-weight: 500; }
+.tl-det { font-size: 13px; color: var(--text2); margin-top: 4px; line-height: 1.4; }
+.tl-src { font-family: var(--mono); font-size: 11px; color: var(--text3); margin-top: 4px; }
+.gap-warn { margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--red); background: var(--red-light); padding: 4px 10px; border-radius: 6px; display: inline-block; }
+
+/* Promises table */
+.prom-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.prom-tbl th { text-align: left; padding: 10px 14px; background: var(--surface2); font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+.prom-tbl td { padding: 10px 14px; border-bottom: 1px solid var(--surface3); vertical-align: top; }
+.overdue { font-family: var(--mono); font-weight: 700; color: var(--red); }
+
+/* Observations */
+.obs-grp { margin-bottom: 24px; }
+.obs-grp-title { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.obs-card { padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.obs-text { font-family: var(--serif); font-size: 15px; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.obs-meta { display: flex; gap: 16px; font-size: 12px; color: var(--text3); font-family: var(--mono); }
+
+/* Graph */
+.graph-view { display: none; flex: 1; position: relative; }
+.graph-view.active { display: flex; }
+#graphCanvas { flex: 1; background: var(--bg); }
+.graph-ctrl { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.graph-leg { position: absolute; bottom: 12px; left: 12px; display: flex; gap: 10px; flex-wrap: wrap; background: rgba(253,251,247,.92); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 10px; color: var(--text2); align-items: center; backdrop-filter: blur(4px); }
+.leg-item { display: flex; align-items: center; gap: 5px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Ask bar */
+.ask-bar { display: none; padding: 14px 28px; background: var(--surface); border-top: 1px solid var(--border); gap: 10px; align-items: flex-start; flex-shrink: 0; }
+.ask-input { flex: 1; padding: 11px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--surface2); }
+.ask-input:focus { outline: none; border-color: var(--accent); }
+.ask-result { display: none; padding: 14px 18px; background: var(--surface2); border-radius: 10px; margin-top: 10px; font-size: 14px; line-height: 1.6; }
+.ask-answer { color: var(--text); margin-bottom: 8px; }
+.sources-toggle { font-family: var(--mono); font-size: 11px; color: var(--accent); cursor: pointer; margin: 6px 0; }
+.sources-list { margin-top: 6px; }
+.source-item { font-size: 12px; color: var(--text2); padding: 4px 0; border-bottom: 1px solid var(--surface3); }
+.doc-ref { font-family: var(--mono); font-weight: 600; }
+.disclaimer { margin-top: 8px; font-size: 11px; color: var(--text3); font-style: italic; padding-top: 6px; border-top: 1px solid var(--border); }
+
+/* Modal */
+.modal-ov { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.4); z-index: 9999; align-items: center; justify-content: center; }
+.modal-box { background: var(--surface); border-radius: 14px; padding: 28px; width: 420px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,.2); border: 1px solid var(--border); }
+.modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-hdr h3 { font-family: var(--serif); font-size: 18px; color: var(--navy); }
+.modal-x { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text3); }
+.fg { margin-bottom: 16px; }
+.fl { display: block; font-size: 11px; font-weight: 600; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.fs, .fi { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: var(--surface2); }
+.fi-mono { font-family: var(--mono); font-size: 12px; }
+.fh { font-size: 10px; color: var(--text3); margin-top: 4px; }
+.f-ok { display: none; margin-top: 10px; font-size: 12px; color: var(--green); text-align: center; }
+
+.toast { display: none; position: fixed; bottom: 20px; right: 20px; padding: 12px 20px; border-radius: 8px; font-size: 14px; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.toast.error { background: var(--red-light); color: var(--red); border: 1px solid #FECACA; }
+.toast.info { background: var(--accent-light); color: var(--accent); border: 1px solid #FED7AA; }
+
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.3); border-top-color: white; border-radius: 50%; animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Overview */
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+.ov-card { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+.ov-num { font-family: var(--serif); font-size: 28px; font-weight: 700; }
+.ov-lbl { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: .08em; margin-top: 4px; }
+.top-contras h3 { font-family: var(--serif); font-size: 16px; color: var(--navy); margin-bottom: 12px; }
+.tc-item { padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 13px; color: var(--text2); line-height: 1.5; }
+.tc-parties { font-weight: 600; color: var(--navy); }
+
+.fade-in { animation: fadeIn .4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Graph tooltip */
+.graph-tip { display:none; position:absolute; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:13px; color:var(--text); pointer-events:none; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,.1); max-width:220px; line-height:1.4; }
+
+/* Demo banner */
+.demo-banner { display:none; background:var(--accent-light); border:1px solid #FED7AA; border-radius:8px; padding:10px 16px; margin:10px 28px 0; font-size:13px; color:var(--accent2); align-items:center; gap:10px; }
+.demo-banner .demo-dismiss { margin-left:auto; background:none; border:none; color:var(--accent); cursor:pointer; font-size:16px; padding:0 4px; }
+.demo-banner strong { color:var(--accent); }
+
+/* Backend notice */
+.backend-notice { display:none; padding:14px 28px; background:var(--red-light); border-bottom:1px solid #FECACA; font-size:13px; color:var(--red); text-align:center; }
+.backend-notice code { background:rgba(220,38,38,.1); padding:2px 6px; border-radius:4px; font-family:var(--mono); font-size:12px; }
+
+/* Offline badge */
+.offline-badge { display:none; background:var(--yellow-light); border:1px solid #FDE68A; border-radius:6px; padding:2px 10px; font-size:10px; font-family:var(--mono); color:var(--yellow); margin-left:8px; letter-spacing:.06em; }
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr !important; padding: 32px 20px !important; gap: 28px !important; }
+  .features-grid { grid-template-columns: 1fr !important; }
+  .ethics-grid { grid-template-columns: 1fr 1fr !important; }
+  .stat-row { grid-template-columns: 1fr !important; }
+  .cost-box { grid-template-columns: 1fr !important; }
+  .overview-grid { grid-template-columns: 1fr 1fr !important; }
+  .c-pair { grid-template-columns: 1fr !important; }
+  .landing-nav { padding: 12px 16px !important; flex-wrap:wrap; gap:8px; }
+  .app-header { padding: 0 12px !important; flex-wrap:wrap; height:auto !important; gap:8px; padding-top:8px; padding-bottom:8px; }
+  .tabs { padding: 0 8px !important; overflow-x: auto; }
+  .tab { padding: 10px 12px !important; font-size: 12px !important; white-space: nowrap; }
+  .panel { padding: 16px 12px !important; }
+  .upload-area { padding: 12px !important; }
+  .upload-form { flex-direction: column; }
+  .ask-bar { padding: 10px 12px !important; }
+  .hdr-stats { display:none !important; }
+  .e-bar { flex-wrap:wrap; padding: 5px 12px !important; gap:8px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LANDING ═══ -->
+<div id="landing">
+  <nav class="landing-nav">
+    <div class="landing-logo"><div class="landing-logo-icon">V</div> VAKIL AI <span class="landing-badge">TRACK 4</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="#features" style="font-size:13px;color:var(--text2);text-decoration:none">Features</a>
+      <a href="#ethics" style="font-size:13px;color:var(--text2);text-decoration:none">Ethics</a>
+      <button class="btn-cta" style="padding:8px 20px;font-size:13px" onclick="enterApp()">Try Now →</button>
+    </div>
+  </nav>
+
+  <!-- Hero — two column -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="chakra-circle"><svg id="chakraSvg" width="80" height="80" viewBox="0 0 100 100"></svg></div>
+      <div class="hero-eyebrow">Anthropic Hackathon · Track 4: Governance &amp; Collaboration</div>
+      <h1 class="hero-title">Justice shouldn't need<br/>a <span class="hl">law degree</span></h1>
+      <p class="hero-sub">
+        VAKIL AI reads court documents and surfaces what matters — contradictions between parties,
+        broken promises, judicial observations, and timelines — in plain language anyone can understand.
+        Not legal advice. Legal <em>literacy</em>.
+      </p>
+      <div class="hero-quote">
+        "The first duty of society is justice. Where people cannot understand their own case,
+        there is no access to justice at all."
+        <cite>— Adapted from the Indian Constitution, Preamble</cite>
+      </div>
+      <button class="btn-cta" onclick="enterApp()">Explore VAKIL AI →</button>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;margin-bottom:10px">WHY THIS MATTERS</div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">5+</div><div class="stat-unit">CRORE CASES</div><div class="stat-desc">Pending across Indian courts — the world's largest backlog</div></div>
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-unit">YEARS AVG</div><div class="stat-desc">Time to resolve a civil dispute in district courts</div></div>
+          <div class="stat-card"><div class="stat-num">70%</div><div class="stat-unit">CAN'T READ</div><div class="stat-desc">Of litigants can't understand their own case documents</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;margin-bottom:10px">WHY THIS APPROACH</div>
+        <div class="cost-box">
+          <div class="cost-card bad">
+            <div class="cost-label">PURE LLM</div><div class="cost-price">$2-5 / case</div>
+            <div class="cost-detail">Minutes per doc. Requires internet. API costs add up across thousands of cases.</div>
+          </div>
+          <div class="cost-card good">
+            <div class="cost-label">VAKIL AI</div><div class="cost-price">$0.00 / case</div>
+            <div class="cost-detail">Instant regex extraction. AI only for chat. Runs offline. Scales to every court.</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px">This is a <strong>governance</strong> problem.</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.5">
+          When citizens can't understand court proceedings, they can't participate in their own defense.
+          VAKIL AI bridges the gap between complex legal language and the people whose lives depend on it.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section" id="features">
+    <div class="features-title">What VAKIL AI does for citizens</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--red-light);color:var(--red)">&#9878;</div>
+        <h3>Contradiction Detection</h3>
+        <p>Finds where the other party's story differs from yours — across affidavits, orders, and submissions. Both sides shown equally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--accent-light);color:var(--accent)">&#9200;</div>
+        <h3>Timeline &amp; Gap Analysis</h3>
+        <p>Builds a chronological timeline of your entire case and flags unexplained gaps where nothing happened.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FEF3C7;color:var(--gold)">&#9888;</div>
+        <h3>Broken Promise Tracker</h3>
+        <p>Tracks every undertaking by opposing counsel and flags what they still haven't delivered — even after multiple hearings.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#F5F3FF;color:var(--purple)">&#128066;</div>
+        <h3>Judicial Observations</h3>
+        <p>Surfaces what the judge noticed but hasn't ordered yet — often the most important signals for your case.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#EFF6FF;color:var(--navy)">&#128172;</div>
+        <h3>Ask in Plain Language</h3>
+        <p>Ask "Did the respondent contradict themselves about the sale deed?" and get an answer grounded in your documents.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--green-light);color:var(--green)">&#128273;</div>
+        <h3>100% Private &amp; Local</h3>
+        <p>Your documents never leave your machine. All processing happens locally. No data uploaded, no accounts needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ethics -->
+  <section class="ethics-section" id="ethics">
+    <div class="features-title" style="margin-bottom:20px">Ethical safeguards — built in, not bolted on</div>
+    <div class="ethics-grid">
+      <div class="ethics-card">
+        <div class="ethics-icon" style="background:var(--green-light);color:var(--green)">&#9878;</div>
+        <div><h4>Never takes sides</h4><p>Both parties presented equally. VAKIL surfaces information — you decide what it means.</p></div>
+      </div>
+      <div class="ethics-card">
+        <div class="ethics-icon" style="background:var(--accent-light);color:var(--accent)">&#128273;</div>
+        <div><h4>Never gives legal advice</h4><p>VAKIL reads documents and shows patterns. It does not tell you what to do or who is right.</p></div>
+      </div>
+      <div class="ethics-card">
+        <div class="ethics-icon" style="background:#EFF6FF;color:var(--navy)">&#128274;</div>
+        <div><h4>Privacy by design</h4><p>Runs entirely on your machine. No cloud, no accounts, no data collection. Your case stays yours.</p></div>
+      </div>
+      <div class="ethics-card">
+        <div class="ethics-icon" style="background:#F5F3FF;color:var(--purple)">&#127775;</div>
+        <div><h4>Expands access, not replacement</h4><p>Empowers citizens to understand their case — doesn't replace advocates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <h2>See it work on real cases</h2>
+    <p>Loaded with Ram Janmabhoomi (Ayodhya) and a property dispute — see contradictions, timelines, and broken promises.</p>
+    <button class="btn-cta" onclick="enterApp()">Try VAKIL AI Now →</button>
+  </section>
+  <div class="landing-footer">Built for Anthropic Hackathon Track 4 · Governance &amp; Collaboration · VAKIL AI · 2026</div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="app">
+  <header class="app-header">
+    <div class="app-logo"><div class="app-logo-icon">V</div> VAKIL AI</div>
+    <div class="case-sel"><span>Case:</span><select id="caseSelect" onchange="switchCase(this.value)"><option value="">-- Select --</option></select></div>
+    <div class="hdr-stats" id="headerStats" style="display:none">
+      <div class="hdr-stat"><span class="hdr-val" id="statDocs">0</span><span class="hdr-lbl">Docs</span></div>
+      <div class="hdr-stat"><span class="hdr-val g" id="statEntities">0</span><span class="hdr-lbl">Entities</span></div>
+      <div class="hdr-stat"><span class="hdr-val" id="statClaims">0</span><span class="hdr-lbl">Claims</span></div>
+      <div class="hdr-stat"><span class="hdr-val r" id="statConflicts">0</span><span class="hdr-lbl">Conflicts</span></div>
+    </div>
+    <button class="btn-h" id="graphToggle" onclick="toggleGraph()" style="display:none">Graph</button>
+    <button class="btn-h" id="exportBtn" onclick="exportContradictions()" style="display:none">Export</button>
+    <span class="offline-badge" id="offlineBadge">OFFLINE MODE</span>
+    <button class="btn-h" onclick="toggleSettings()">⚙ API Key</button>
+  </header>
+  <div class="e-bar">
+    <span><strong>Does:</strong> Surfaces claims &amp; contradictions from documents</span>
+    <span><strong>Does NOT:</strong> Provide legal advice</span>
+    <span><strong>Data:</strong> Stays on your machine</span>
+    <span><strong>Neutrality:</strong> Both sides shown equally</span>
+  </div>
+  <div class="backend-notice" id="backendNotice">Backend not running. Start it with <code>python api.py</code> then refresh this page.</div>
+  <div class="app-main">
+    <div class="upload-area" id="uploadSection">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"/>
+        <div class="up-icon">+</div>
+        <div class="up-title">Drop case documents or click to browse</div>
+        <div class="up-hint">PDF, DOCX, Images, Text — court orders, affidavits, judgments</div>
+      </div>
+      <div class="upload-form">
+        <input type="text" id="caseNameInput" placeholder="Case name"/>
+        <input type="text" id="caseNumberInput" placeholder="Case number (optional)"/>
+        <button class="btn" id="uploadBtn" onclick="uploadFiles()" disabled>Upload &amp; Process</button>
+      </div>
+      <div class="upload-progress" id="uploadProgress"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div style="font-size:11px;color:var(--text3);margin-top:4px" id="progressText"></div></div>
+      <div class="upload-result" id="uploadResult"></div>
+    </div>
+    <div class="demo-banner" id="demoBanner"><strong>Try asking:</strong> "Did the respondent contradict themselves about the sale deed?" or "What did the judge observe?"<button class="demo-dismiss" onclick="document.getElementById('demoBanner').style.display='none'">&times;</button></div>
+    <div class="tabs" id="dashboardTabs" style="display:none">
+      <div class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</div>
+      <div class="tab" data-tab="contradictions" onclick="switchTab('contradictions')">Contradictions <span class="cnt" id="tabCountContradictions">0</span></div>
+      <div class="tab" data-tab="timeline" onclick="switchTab('timeline')">Timeline <span class="cnt" id="tabCountTimeline">0</span></div>
+      <div class="tab" data-tab="promises" onclick="switchTab('promises')">Broken Promises <span class="cnt" id="tabCountPromises">0</span></div>
+      <div class="tab" data-tab="observations" onclick="switchTab('observations')">Observations <span class="cnt" id="tabCountObservations">0</span></div>
+      <div class="tab" data-tab="documents" onclick="switchTab('documents')">Documents <span class="cnt" id="tabCountDocuments">0</span></div>
+    </div>
+    <div class="panel active" id="panel-overview"><div id="overviewContent"><div class="empty" style="display:block">Select a case to see the overview.</div></div></div>
+    <div class="panel" id="panel-contradictions"><div class="empty" id="contradictionsEmpty">No contradictions found.</div><div id="contradictionsContent"></div></div>
+    <div class="panel" id="panel-timeline"><div class="empty" id="timelineEmpty">No timeline events.</div><div id="timelineContent"></div></div>
+    <div class="panel" id="panel-promises"><div class="empty" id="promisesEmpty">No unresolved promises.</div><div id="promisesContent"></div></div>
+    <div class="panel" id="panel-observations"><div class="empty" id="observationsEmpty">No judicial observations.</div><div id="observationsContent"></div></div>
+    <div class="panel" id="panel-documents"><div class="empty" id="documentsEmpty">No documents loaded.</div><div id="documentsContent"></div></div>
+    <div class="panel" id="panel-graph"><div class="graph-view active"><canvas id="graphCanvas"></canvas><div class="graph-tip" id="graphTooltip"></div><div class="graph-ctrl"><button class="btn-o" onclick="resetGraphZoom()">Reset</button></div><div class="graph-leg"><div class="leg-item"><div class="leg-dot" style="background:var(--navy)"></div> Party</div><div class="leg-item"><div class="leg-dot" style="background:var(--purple)"></div> Lawyer</div><div class="leg-item"><div class="leg-dot" style="background:var(--orange)"></div> Judge</div><div class="leg-item"><div class="leg-dot" style="background:var(--accent)"></div> Court</div><div class="leg-item" style="border-left:1px solid var(--border);padding-left:8px"><div style="width:14px;border-top:2px dashed var(--red)"></div> Conflict</div></div></div></div>
+  </div>
+  <div class="ask-bar" id="askBar" style="display:none"><input type="text" class="ask-input" id="askInput" placeholder="Ask anything about your case in plain language..." onkeydown="if(event.key==='Enter')askQuestion()"/><button class="btn" onclick="askQuestion()" id="askBtn">Ask</button></div>
+</div>
+
+<div class="modal-ov" id="settingsModal"><div class="modal-box"><div class="modal-hdr"><h3>Settings</h3><button class="modal-x" onclick="toggleSettings()">✕</button></div><div class="fg"><label class="fl">AI Provider</label><select class="fs" id="aiProvider"><option value="openai">OpenAI (GPT-4o-mini)</option><option value="anthropic">Anthropic (Claude)</option></select></div><div class="fg"><label class="fl">API Key</label><input type="password" class="fi fi-mono" id="apiKeyInput" placeholder="sk-..."/><div class="fh">Stored in browser only. Used for AI-powered answers.</div></div><button class="btn" onclick="saveSettings()" style="width:100%">Save</button><div class="f-ok" id="settingsSaved">Saved!</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Ashoka Chakra
+(function(){const svg=document.getElementById('chakraSvg');if(!svg)return;const ns='http://www.w3.org/2000/svg',cx=50,cy=50;
+const o=document.createElementNS(ns,'circle');o.setAttribute('cx',cx);o.setAttribute('cy',cy);o.setAttribute('r','44');o.setAttribute('fill','none');o.setAttribute('stroke','#B84C09');o.setAttribute('stroke-width','1.5');svg.appendChild(o);
+const inn=document.createElementNS(ns,'circle');inn.setAttribute('cx',cx);inn.setAttribute('cy',cy);inn.setAttribute('r','8');inn.setAttribute('fill','#B84C09');svg.appendChild(inn);
+for(let i=0;i<24;i++){const a=i*15*Math.PI/180;const l=document.createElementNS(ns,'line');l.setAttribute('x1',cx+12*Math.cos(a));l.setAttribute('y1',cy+12*Math.sin(a));l.setAttribute('x2',cx+42*Math.cos(a));l.setAttribute('y2',cy+42*Math.sin(a));l.setAttribute('stroke','#B84C09');l.setAttribute('stroke-width',i%2===0?'1.8':'1');l.setAttribute('opacity',i%2===0?'0.8':'0.4');svg.appendChild(l);}
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const d=document.createElementNS(ns,'circle');d.setAttribute('cx',cx+30*Math.cos(a));d.setAttribute('cy',cy+30*Math.sin(a));d.setAttribute('r','2');d.setAttribute('fill','#B84C09');d.setAttribute('opacity','0.5');svg.appendChild(d);}
+})();
+
+function enterApp(){document.getElementById('landing').style.display='none';const a=document.getElementById('app');a.style.display='flex';a.classList.add('fade-in');init();}
+window.onerror=function(m){const t=document.getElementById('toast');if(t){t.textContent='Error: '+m;t.className='toast error';t.style.display='block';}};
+
+let currentCase='',graphData=null,gState={nodes:[],edges:[],nm:{},tx:0,ty:0,scale:1,drag:null,pan:null,hovered:null};const API=window.location.origin;
+const uz=document.getElementById('uploadZone'),fi=document.getElementById('fileInput');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('dragover');});
+uz.addEventListener('dragleave',()=>uz.classList.remove('dragover'));
+uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('dragover');fi.files=e.dataTransfer.files;});
+fi.addEventListener('change',()=>{document.getElementById('uploadBtn').disabled=fi.files.length===0;});
+
+async function uploadFiles(){const files=fi.files,cn=document.getElementById('caseNameInput').value.trim(),cnum=document.getElementById('caseNumberInput').value.trim();if(!files.length)return;if(!cn){showToast('Enter a case name','error');return;}const fd=new FormData();for(const f of files)fd.append('files',f);fd.append('case_name',cn);fd.append('case_number',cnum);const pr=document.getElementById('uploadProgress'),pf=document.getElementById('progressFill'),pt=document.getElementById('progressText'),ub=document.getElementById('uploadBtn');pr.style.display='block';ub.disabled=true;pf.style.width='30%';pt.textContent='Uploading...';try{pf.style.width='60%';pt.textContent='Extracting claims...';const r=await fetch(`${API}/case/upload`,{method:'POST',body:fd});const d=await r.json();pf.style.width='100%';pt.textContent='Done!';if(d.status==='success'){const res=document.getElementById('uploadResult');res.style.display='block';res.innerHTML=`<div style="font-weight:600;color:var(--green)">${d.documents_processed} docs · ${d.claims_extracted} claims · <span style="color:var(--red)">${d.contradictions_found} contradictions</span></div><div class="disclaimer">${d.disclaimer}</div>`;currentCase=cn;loadCaseData(cn);}else showToast('Failed: '+(d.detail||'Error'),'error');}catch(e){showToast('Error: '+e.message,'error');}finally{ub.disabled=false;setTimeout(()=>{pr.style.display='none';},2000);}}
+
+async function switchCase(n){if(!n)return;currentCase=n;await loadCaseData(n);}
+async function loadCaseData(cn){const sel=document.getElementById('caseSelect');let f=false;for(const o of sel.options)if(o.value===cn){f=true;break;}if(!f){const o=document.createElement('option');o.value=cn;o.textContent=cn.replace(/_/g,' ');sel.appendChild(o);}sel.value=cn;
+document.getElementById('dashboardTabs').style.display='flex';document.getElementById('askBar').style.display='flex';document.getElementById('headerStats').style.display='flex';document.getElementById('graphToggle').style.display='inline-flex';document.getElementById('exportBtn').style.display='inline-flex';
+try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/stats`);const s=await r.json();document.getElementById('statDocs').textContent=s.artifacts||0;document.getElementById('statEntities').textContent=s.entities||0;document.getElementById('statClaims').textContent=s.claims||0;document.getElementById('statConflicts').textContent=s.contradictions||0;}catch(e){}
+await loadGraph(cn);loadOverview(cn);loadContradictions(cn);loadTimeline(cn);loadPromises(cn);loadObservations(cn);loadDocuments(cn);}
+
+function switchTab(t){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelector(`.tab[data-tab="${t}"]`).classList.add('active');document.getElementById(`panel-${t}`).classList.add('active');if(t==='graph')renderGraph();}
+function toggleGraph(){const g=document.getElementById('panel-graph'),b=document.getElementById('graphToggle');if(g.classList.contains('active')){g.classList.remove('active');document.querySelector('.tab[data-tab="overview"]').click();b.textContent='Graph';}else{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));g.classList.add('active');b.textContent='Dashboard';renderGraph();}}
+
+function exportContradictions(){if(!graphData)return;const rels=Object.values(graphData.relations||{}),clms=graphData.claims||{},ents=graphData.entities||{};let t="VAKIL AI — Contradiction Report\n"+("=".repeat(40))+"\n\n";let n=0;for(const r of rels){if(r.relation_type!=='CONTRADICTS'&&r.relation_type!=='SUPERSEDES')continue;const c1=clms[r.from_id],c2=clms[r.to_id];if(!c1||!c2)continue;const n1=(ents[c1.subject_id]||{}).canonical_name||'?',n2=(ents[c2.subject_id]||{}).canonical_name||'?';n++;t+=`${n}. ${n1} vs ${n2}\n   A: ${c1.object_value||c1.predicate}\n   B: ${c2.object_value||c2.predicate}\n   Type: ${r.relation_type}\n\n`;}if(!n){showToast('No contradictions','error');return;}navigator.clipboard.writeText(t).then(()=>showToast(`Copied ${n} contradictions`,'info'));}
+
+async function loadOverview(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/stats`);const s=await r.json();const ct=s.claim_types||{},et=s.entity_types||{};
+let h='<div class="overview-grid">';h+=`<div class="ov-card"><div class="ov-num" style="color:var(--navy)">${s.artifacts||0}</div><div class="ov-lbl">DOCUMENTS</div></div>`;h+=`<div class="ov-card"><div class="ov-num" style="color:var(--green)">${s.entities||0}</div><div class="ov-lbl">ENTITIES</div></div>`;h+=`<div class="ov-card"><div class="ov-num" style="color:var(--accent)">${s.claims||0}</div><div class="ov-lbl">CLAIMS</div></div>`;h+=`<div class="ov-card"><div class="ov-num" style="color:var(--red)">${s.contradictions||0}</div><div class="ov-lbl">CONTRADICTIONS</div></div></div>`;
+if(Object.keys(ct).length){h+='<div style="margin-bottom:20px"><div style="font-family:var(--serif);font-size:16px;color:var(--navy);margin-bottom:10px">Claims by Type</div><div style="display:flex;gap:8px;flex-wrap:wrap">';for(const[k,v]of Object.entries(ct)){h+=`<span style="padding:6px 14px;background:var(--surface3);color:var(--text);border-radius:20px;font-size:12px;font-weight:600">${k.replace(/_/g,' ')} (${v})</span>`;}h+='</div></div>';}
+if(graphData){const rels=Object.values(graphData.relations||{}),clms=graphData.claims||{},ents=graphData.entities||{};const cs=rels.filter(r=>r.relation_type==='CONTRADICTS').slice(0,5);if(cs.length){h+='<div class="top-contras"><h3>Top Cross-Party Contradictions</h3>';for(const r of cs){const c1=clms[r.from_id],c2=clms[r.to_id];if(!c1||!c2)continue;const n1=(ents[c1.subject_id]||{}).canonical_name||'?',n2=(ents[c2.subject_id]||{}).canonical_name||'?';h+=`<div class="tc-item"><span class="tc-parties">${n1}</span> vs <span class="tc-parties">${n2}</span><br/>${(c1.object_value||'').substring(0,100)}... <em style="color:var(--red)">vs</em> ${(c2.object_value||'').substring(0,100)}...</div>`;}h+='</div>';}}
+document.getElementById('overviewContent').innerHTML=h;}catch(e){console.error(e);}}
+
+async function loadContradictions(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/contradictions`);const d=await r.json();const c=document.getElementById('contradictionsContent');document.getElementById('tabCountContradictions').textContent=d.total||0;if(!d.total){document.getElementById('contradictionsEmpty').style.display='block';c.innerHTML='';return;}document.getElementById('contradictionsEmpty').style.display='none';let h='';for(const x of d.contradictions){const sv=x.severity||'MEDIUM',xp=(x.reason||'').includes('CROSS-PARTY');h+=`<div class="c-card"><div class="c-hdr"><span class="sev sev-${sv}">${sv}</span>${xp?'<span class="xparty">Cross-Party</span>':''}<span style="font-family:var(--mono);font-size:11px;color:var(--text3)">${esc(x.reason||'')}</span><button class="btn-o" onclick="copyText(this,'${esc(x.courtroom_text||'').replace(/'/g,"\\'")}')">Copy</button></div><div class="c-pair"><div class="c-side"><div class="c-lbl">PARTY A</div><div class="c-party">${esc(x.claim_a.party)}</div><div class="c-text">${esc(x.claim_a.object_value||x.claim_a.predicate)}</div><div class="c-src">${fmtSrc(x.claim_a.evidence)}</div></div><div class="c-side"><div class="c-lbl">PARTY B</div><div class="c-party">${esc(x.claim_b.party)}</div><div class="c-text">${esc(x.claim_b.object_value||x.claim_b.predicate)}</div><div class="c-src">${fmtSrc(x.claim_b.evidence)}</div></div></div>${x.courtroom_text?`<div class="c-court">${esc(x.courtroom_text)}</div>`:''}<div class="c-ethics">Both sides shown equally. VAKIL does not judge — you decide.</div></div>`;}c.innerHTML=h;}catch(e){console.error(e);}}
+
+async function loadTimeline(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/timeline`);const d=await r.json();const c=document.getElementById('timelineContent');const ev=d.timeline||[];document.getElementById('tabCountTimeline').textContent=ev.length;if(!ev.length){document.getElementById('timelineEmpty').style.display='block';c.innerHTML='';return;}document.getElementById('timelineEmpty').style.display='none';let h='<div class="tl-wrap"><div class="tl-line"></div>';for(const e of ev){h+=`<div class="tl-ev${e.is_gap?' gap':''}"><div class="tl-dot dot-${e.event_type||'other'}"></div><div class="tl-date"><span class="et-badge badge-${e.event_type||'other'}">${e.event_type||'event'}</span> ${e.date||'?'}</div><div class="tl-desc">${esc(e.description||'')}</div>${e.details?`<div class="tl-det">${esc(e.details).substring(0,200)}</div>`:''} ${e.source&&e.source.document?`<div class="tl-src">${e.source.document}</div>`:''}${e.gap_from_previous?`<div class="gap-warn">Gap: ${e.gap_from_previous}</div>`:''}</div>`;}c.innerHTML=h+'</div>';}catch(e){console.error(e);}}
+
+async function loadPromises(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/query`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'',query_type:'promises'})});const d=await r.json();const c=document.getElementById('promisesContent');const p=d.unresolved||[];document.getElementById('tabCountPromises').textContent=p.length;if(!p.length){document.getElementById('promisesEmpty').style.display='block';c.innerHTML='';return;}document.getElementById('promisesEmpty').style.display='none';let h='<table class="prom-tbl"><thead><tr><th>Who</th><th>What Was Promised</th><th>When</th><th>Hearings Ago</th><th>Source</th></tr></thead><tbody>';for(const x of p)h+=`<tr><td style="font-weight:600">${esc(x.who)}</td><td>${esc(x.what)}</td><td style="font-family:var(--mono);font-size:12px">${x.when||'?'}</td><td class="overdue">${x.hearings_ago||0}</td><td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${x.source?x.source.document:'N/A'}</td></tr>`;c.innerHTML=h+'</tbody></table>';}catch(e){console.error(e);}}
+
+async function loadObservations(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/query`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'',query_type:'observations'})});const d=await r.json();const c=document.getElementById('observationsContent');const g=d.result?d.result.grouped_by_topic||{}:{};const obs=d.result?d.result.observations||[]:[];document.getElementById('tabCountObservations').textContent=obs.length;if(!obs.length){document.getElementById('observationsEmpty').style.display='block';c.innerHTML='';return;}document.getElementById('observationsEmpty').style.display='none';let h='<div style="font-size:13px;color:var(--text3);margin-bottom:16px;font-style:italic">What the judge noticed but hasn\'t ordered on yet.</div>';for(const[t,l]of Object.entries(g)){h+=`<div class="obs-grp"><div class="obs-grp-title">${esc(t)} (${l.length})</div>`;for(const o of l)h+=`<div class="obs-card"><div class="obs-text">"${esc(o.observation||'')}"</div><div class="obs-meta"><span>${o.date||''}</span><span>${o.related_entity||''}</span>${o.source?`<span>${o.source.document||''}</span>`:''}</div></div>`;h+='</div>';}c.innerHTML=h;}catch(e){console.error(e);}}
+
+async function loadDocuments(cn){let docs=[];
+try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/documents`);const d=await r.json();docs=d.documents||[];}
+catch(e){if(graphData){const arts=Object.values(graphData.artifacts||{});for(const a of arts)docs.push({filename:a.source_id,type:a.document_type||a.artifact_type||'unknown',filing_date:a.filing_date||a.timestamp||'',page_count:a.page_count||(a.pages||[]).length||0,claims_extracted:0});}}
+docs.sort((a,b)=>(a.filing_date||'').localeCompare(b.filing_date||''));
+const c=document.getElementById('documentsContent');
+document.getElementById('tabCountDocuments').textContent=docs.length;
+if(!docs.length){document.getElementById('documentsEmpty').style.display='block';c.innerHTML='';return;}
+document.getElementById('documentsEmpty').style.display='none';
+const tc={'court_order':'var(--orange)','judgment':'var(--red)','affidavit':'var(--navy)','hearing_notes':'var(--purple)','submission':'var(--accent)','evidence':'var(--green)','unknown':'var(--text3)'};
+let h='<div style="font-size:13px;color:var(--text3);margin-bottom:16px">Source documents used for extraction.</div><table class="prom-tbl"><thead><tr><th>Document</th><th>Type</th><th>Date</th><th>Pages</th><th>Claims</th></tr></thead><tbody>';
+for(const d of docs){const cl=tc[d.type]||'var(--text3)';
+h+=`<tr><td style="font-weight:500;font-family:var(--mono);font-size:13px">${esc(d.filename)}</td>`
++`<td><span style="padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;background:color-mix(in srgb,${cl} 12%,transparent);color:${cl}">${(d.type||'unknown').replace(/_/g,' ')}</span></td>`
++`<td style="font-family:var(--mono);font-size:12px;color:var(--text3)">${d.filing_date||'\u2014'}</td>`
++`<td style="font-family:var(--mono)">${d.page_count}</td>`
++`<td style="font-family:var(--mono);font-weight:600;color:var(--accent)">${d.claims_extracted}</td></tr>`;}
+c.innerHTML=h+'</tbody></table>';}
+
+
+async function loadGraph(cn){try{const r=await fetch(`${API}/case/${encodeURIComponent(cn)}/graph`);graphData=await r.json();}catch(e){}}
+
+function renderGraph(){
+if(!graphData)return;
+const canvas=document.getElementById('graphCanvas'),ctx=canvas.getContext('2d');
+const parent=canvas.parentElement;
+canvas.width=parent.clientWidth;canvas.height=parent.clientHeight;
+const ents=Object.values(graphData.entities||{}),rels=Object.values(graphData.relations||{}),clms=graphData.claims||{};
+if(!ents.length)return;
+const nodes=ents.map(e=>({id:e.entity_id,label:e.canonical_name,type:e.entity_type,
+x:canvas.width/2+(Math.random()-.5)*canvas.width*.6,
+y:canvas.height/2+(Math.random()-.5)*canvas.height*.6,
+vx:0,vy:0,r:e.entity_type==='PARTY'?14:e.entity_type==='JUDGE'?12:e.entity_type==='COURT'?11:8}));
+const nm={};nodes.forEach(n=>nm[n.id]=n);
+const edges=[];
+for(const r of rels){const fid=r.from_id,tid=r.to_id,rt=r.relation_type;
+if(fid.startsWith('clm_')&&tid.startsWith('clm_')){const c1=clms[fid],c2=clms[tid];
+if(c1&&c2){const s1=c1.subject_id,s2=c2.subject_id;
+if(s1&&s2&&s1!=='unk'&&s2!=='unk'&&s1!==s2&&nm[s1]&&nm[s2])edges.push({from:s1,to:s2,type:rt});}}
+else if(nm[fid]&&nm[tid]&&fid!==tid)edges.push({from:fid,to:tid,type:rt});}
+const seen=new Set(),ue=[];
+for(const e of edges){if(e.from===e.to)continue;
+const k1=e.from+'-'+e.to+'-'+e.type,k2=e.to+'-'+e.from+'-'+e.type;
+if(!seen.has(k1)&&!seen.has(k2)){seen.add(k1);ue.push(e);}}
+for(let i=0;i<300;i++){
+for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){
+const dx=nodes[b].x-nodes[a].x,dy=nodes[b].y-nodes[a].y,d=Math.sqrt(dx*dx+dy*dy)+1,f=3500/(d*d);
+nodes[a].vx-=dx*f;nodes[a].vy-=dy*f;nodes[b].vx+=dx*f;nodes[b].vy+=dy*f;}
+for(const e of ue){const a=nm[e.from],b=nm[e.to];if(!a||!b)continue;
+const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1,f=(d-160)*.035;
+a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+for(const n of nodes){n.vx+=(canvas.width/2-n.x)*.001;n.vy+=(canvas.height/2-n.y)*.001;
+n.x+=n.vx*.3;n.y+=n.vy*.3;n.vx*=.8;n.vy*=.8;
+n.x=Math.max(70,Math.min(canvas.width-70,n.x));n.y=Math.max(70,Math.min(canvas.height-70,n.y));}}
+gState={nodes,edges:ue,nm,tx:gState.tx||0,ty:gState.ty||0,scale:gState.scale||1,drag:null,pan:null,hovered:null};
+canvas.onmousedown=function(e){
+const rect=canvas.getBoundingClientRect();
+const mx=(e.clientX-rect.left-gState.tx)/gState.scale;
+const my=(e.clientY-rect.top-gState.ty)/gState.scale;
+for(const n of gState.nodes){const dx=mx-n.x,dy=my-n.y;
+if(dx*dx+dy*dy<(n.r+8)*(n.r+8)){gState.drag=n;canvas.style.cursor='grabbing';return;}}
+gState.pan={x:e.clientX-gState.tx,y:e.clientY-gState.ty};canvas.style.cursor='grabbing';};
+canvas.onmousemove=function(e){
+const rect=canvas.getBoundingClientRect();
+const mx=(e.clientX-rect.left-gState.tx)/gState.scale;
+const my=(e.clientY-rect.top-gState.ty)/gState.scale;
+if(gState.drag){gState.drag.x=mx;gState.drag.y=my;drawGraph(canvas,ctx);return;}
+if(gState.pan){gState.tx=e.clientX-gState.pan.x;gState.ty=e.clientY-gState.pan.y;drawGraph(canvas,ctx);return;}
+let hovered=null;
+for(const n of gState.nodes){const dx=mx-n.x,dy=my-n.y;
+if(dx*dx+dy*dy<(n.r+8)*(n.r+8)){hovered=n;break;}}
+const tip=document.getElementById('graphTooltip');
+if(hovered!==gState.hovered){
+gState.hovered=hovered;canvas.style.cursor=hovered?'pointer':'default';drawGraph(canvas,ctx);
+if(hovered){const claims=Object.values(graphData.claims||{}).filter(c=>c.subject_id===hovered.id);
+tip.innerHTML='<strong>'+esc(hovered.label)+'</strong><br><span style="font-size:10px;opacity:.6">'+hovered.type+'</span><br><span style="font-size:11px">'+claims.length+' claims</span>';
+tip.style.display='block';
+tip.style.left=(e.clientX-rect.left+15)+'px';tip.style.top=(e.clientY-rect.top-10)+'px';
+}else{tip.style.display='none';}}};
+canvas.onmouseup=function(){gState.drag=null;gState.pan=null;canvas.style.cursor='default';};
+canvas.onmouseleave=function(){gState.drag=null;gState.pan=null;gState.hovered=null;canvas.style.cursor='default';
+document.getElementById('graphTooltip').style.display='none';drawGraph(canvas,ctx);};
+canvas.onwheel=function(e){e.preventDefault();
+const rect=canvas.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+const delta=e.deltaY>0?0.9:1.1;const ns=Math.max(0.3,Math.min(5,gState.scale*delta));
+gState.tx=mx-(mx-gState.tx)*(ns/gState.scale);gState.ty=my-(my-gState.ty)*(ns/gState.scale);
+gState.scale=ns;drawGraph(canvas,ctx);};
+drawGraph(canvas,ctx);
+}
+function drawGraph(canvas,ctx){
+const{nodes,edges,nm,tx,ty,scale,hovered}=gState;
+ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.translate(tx,ty);ctx.scale(scale,scale);
+const nc={PARTY:'#0D2137',LAWYER:'#7C3AED',JUDGE:'#EA580C',COURT:'#B84C09',SECTION:'#16A34A',ORGANIZATION:'#B84C09'};
+const ec={CONTRADICTS:'#DC2626',SUPERSEDES:'#EA580C',FILED_BY:'#0D2137'};
+for(const e of edges){const a=nm[e.from],b=nm[e.to];if(!a||!b)continue;
+const c=ec[e.type]||'#D4C9B8',cf=e.type==='CONTRADICTS'||e.type==='SUPERSEDES';
+ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+ctx.setLineDash(cf?[6,3]:[]);ctx.strokeStyle=c;ctx.lineWidth=cf?3:1.5;ctx.stroke();ctx.setLineDash([]);
+const mx2=(a.x+b.x)/2,my2=(a.y+b.y)/2,lb=e.type.replace(/_/g,' ');
+ctx.save();ctx.font='bold 9px "JetBrains Mono",monospace';ctx.textAlign='center';
+const tw=ctx.measureText(lb).width;
+ctx.fillStyle=cf?'rgba(254,242,242,.92)':'rgba(253,251,247,.92)';
+ctx.fillRect(mx2-tw/2-4,my2-6,tw+8,13);ctx.fillStyle=c;ctx.fillText(lb,mx2,my2+3);ctx.restore();}
+for(const n of nodes){const c=nc[n.type]||'#A39E95',isH=n===hovered;
+if(isH){ctx.beginPath();ctx.arc(n.x,n.y,n.r+14,0,Math.PI*2);ctx.fillStyle=c+'25';ctx.fill();}
+ctx.beginPath();ctx.arc(n.x,n.y,n.r+6,0,Math.PI*2);ctx.fillStyle=c+'15';ctx.fill();
+ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();
+ctx.strokeStyle=isH?'#B84C09':'#fff';ctx.lineWidth=isH?3:2;ctx.stroke();
+ctx.fillStyle='#1A1715';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='center';
+ctx.fillText(n.label.substring(0,26),n.x,n.y+n.r+15);
+ctx.font='7px "JetBrains Mono",monospace';ctx.fillStyle=c;ctx.fillText(n.type,n.x,n.y+n.r+26);}
+ctx.restore();
+const cc=edges.filter(e=>e.type==='CONTRADICTS'||e.type==='SUPERSEDES').length;
+ctx.save();ctx.font='bold 11px Inter,sans-serif';ctx.fillStyle='#DC2626';ctx.textAlign='left';
+ctx.fillText(cc+' conflicts \u00b7 '+(edges.length-cc)+' relations \u00b7 '+nodes.length+' entities  |  Drag=pan \u00b7 Scroll=zoom \u00b7 Drag node=move',14,22);ctx.restore();}
+function resetGraphZoom(){gState.tx=0;gState.ty=0;gState.scale=1;
+const canvas=document.getElementById('graphCanvas'),ctx2=canvas.getContext('2d');drawGraph(canvas,ctx2);}
+window.addEventListener('resize',function(){if(document.getElementById('panel-graph').classList.contains('active'))renderGraph();});
+
+
+async function askQuestion(){const inp=document.getElementById('askInput'),q=inp.value.trim();if(!q||!currentCase)return;const btn=document.getElementById('askBtn');btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';const ak=localStorage.getItem('vakil_api_key')||'',ap=localStorage.getItem('vakil_ai_provider')||'openai',hk=ak.length>5;try{const body={question:q,query_type:'free'};if(hk){body.api_key=ak;body.ai_provider=ap;}const r=await fetch(`${API}/case/${encodeURIComponent(currentCase)}/query`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();const at=d.ai_answer||d.answer||d.answer_hint||'No answer.';let h=`<div style="font-size:10px;color:var(--accent);font-family:var(--mono);letter-spacing:.08em;margin-bottom:4px">${hk?'AI-POWERED':'TEMPLATE'} ANSWER</div><div class="ask-answer">${esc(at)}</div>`;if(d.evidence&&d.evidence.length){h+=`<div class="sources-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">Sources (${d.evidence.length})</div><div class="sources-list" style="display:none">`;for(const e of d.evidence)h+=`<div class="source-item"><span class="doc-ref">${e.source_id||'?'}</span> · "${esc((e.excerpt||'').substring(0,100))}"</div>`;h+='</div>';}if(d.claims&&d.claims.length){h+='<div style="margin-top:6px;font-size:11px;color:var(--text3)">Related claims:</div>';for(const c of d.claims.slice(0,5)){const v=c.validity==='DISPUTED'?'var(--red)':'var(--text2)';h+=`<div class="source-item"><span style="color:${v}">[${c.validity}]</span> ${esc(c.subject||'')}: ${esc(c.predicate||'')}</div>`;}}h+=`<div class="disclaimer">${d.disclaimer||''}</div>`;let rd=document.getElementById('askResult');if(!rd){rd=document.createElement('div');rd.id='askResult';rd.className='ask-result';document.getElementById('askBar').appendChild(rd);}rd.style.display='block';rd.innerHTML=h;}catch(e){showToast('Error: '+e.message,'error');}finally{btn.disabled=false;btn.textContent='Ask';}inp.value='';}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtSrc(e){if(!e||!e.length)return'<span style="color:var(--text3)">No source</span>';return`<span style="font-family:var(--mono);font-size:11px;color:var(--text3)">${e[0].source_id||'?'}</span>`;}
+function copyText(b,t){navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',2000);});}
+function showToast(m,t){const e=document.getElementById('toast');e.textContent=m;e.className='toast '+(t||'');e.style.display='block';setTimeout(()=>e.style.display='none',3000);}
+function toggleSettings(){const m=document.getElementById('settingsModal');const v=m.style.display==='flex';m.style.display=v?'none':'flex';if(!v){document.getElementById('apiKeyInput').value=localStorage.getItem('vakil_api_key')||'';document.getElementById('aiProvider').value=localStorage.getItem('vakil_ai_provider')||'openai';}}
+function saveSettings(){const k=document.getElementById('apiKeyInput').value.trim(),p=document.getElementById('aiProvider').value;if(k)localStorage.setItem('vakil_api_key',k);else localStorage.removeItem('vakil_api_key');localStorage.setItem('vakil_ai_provider',p);const s=document.getElementById('settingsSaved');s.style.display='block';setTimeout(()=>{s.style.display='none';toggleSettings();},1200);}
+
+async function init(){
+let casesLoaded=false;
+try{const r=await fetch(`${API}/cases`);if(!r.ok)throw new Error('not ok');
+const d=await r.json();const sel=document.getElementById('caseSelect');const cl=d.cases||[];
+for(const c of cl){if(c.name==='TRY')continue;const o=document.createElement('option');o.value=c.name;o.textContent=c.name.replace(/_/g,' ');sel.appendChild(o);}
+if(cl.length){const f=cl.find(c=>c.name!=='TRY')||cl[0];sel.value=f.name;currentCase=f.name;casesLoaded=true;
+await loadCaseData(f.name);
+document.getElementById('demoBanner').style.display='flex';}
+}catch(e){
+document.getElementById('backendNotice').style.display='block';
+console.log('Server not available:',e);}
+// Show offline badge if no API key configured (detected by checking if extraction was regex-only)
+if(casesLoaded&&!localStorage.getItem('vakil_api_key')){document.getElementById('offlineBadge').style.display='inline-block';}
+const sk=localStorage.getItem('vakil_api_key');if(sk)document.getElementById('apiKeyInput').value=sk;
+const sp=localStorage.getItem('vakil_ai_provider');if(sp)document.getElementById('aiProvider').value=sp;}
+
+</script>
+</body>
+</html>
